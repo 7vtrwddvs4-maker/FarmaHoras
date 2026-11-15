@@ -1,10 +1,6 @@
 /**
  * ARCHIVO: js/services.js
- * Contiene los motores de reglas de negocio:
- * 1. HolidayService (Feriados oficiales de Chile con motivo exacto)
- * 2. RutValidator (Formateo y algoritmo Módulo 11)
- * 3. TimeEngine (Segmentación minuto a minuto con cruce de medianoche)
- * 4. AuthAndAnnualService (Cuentas con PIN de 4 dígitos, Modo Invitado y Acumulado Anual)
+ * Motores de reglas de negocio (Feriados, RUT Módulo 11 solo en memoria, Motor Minuto a Minuto y Cuentas).
  */
 
 const HolidayService = (() => {
@@ -81,9 +77,7 @@ const HolidayService = (() => {
           });
         }
       }
-    } catch (_) {
-      // Mantiene diccionario local si no hay conexión a internet
-    }
+    } catch (_) {}
   };
 
   const getHolidayName = (dateObj) => {
@@ -159,6 +153,12 @@ const TimeEngine = (() => {
     return `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`;
   };
 
+  const hhmmToMinutes = (str) => {
+    if (!str || !/^\d{1,4}:[0-5]\d$/.test(str.trim())) return 0;
+    const [hh, mm] = str.trim().split(':').map(Number);
+    return (hh * 60) + mm;
+  };
+
   const isRedDay = (dateObj) => {
     const dow = dateObj.getDay();
     return dow === 0 || dow === 6 || HolidayService.isHoliday(dateObj);
@@ -203,7 +203,7 @@ const TimeEngine = (() => {
     return { blueMinutes, redMinutes, crossedMidnight, valid: true };
   };
 
-  return { isValidTime, minutesToHHMM, isRedDay, calculateShift };
+  return { isValidTime, toMinutes, minutesToHHMM, hhmmToMinutes, isRedDay, calculateShift };
 })();
 
 
@@ -215,7 +215,7 @@ const AuthAndAnnualService = (() => {
 
   const getUsers = () => DatabaseAdapter.fetchUsers();
 
-  const registerUser = (nombre, pin1, pin2) => {
+  const registerUser = async (nombre, pin1, pin2) => {
     const cleanName = nombre.trim();
     if (cleanName.length < 3) {
       throw new Error('Debes escribir el nombre del funcionario (mínimo 3 caracteres).');
@@ -233,12 +233,12 @@ const AuthAndAnnualService = (() => {
       throw new Error('Ya existe una cuenta registrada con ese nombre.');
     }
 
+    // Se omite el RUT por Ley de Protección de Datos
     const newUser = {
       id: 'usr_' + Date.now(),
       nombre: cleanName,
       pin: pin1,
       perfil: {
-        rut: '',
         estamento: 'TÉCNICO',
         grado: 15,
         unidad: 'FARMACIA',
@@ -248,7 +248,7 @@ const AuthAndAnnualService = (() => {
     };
 
     users.push(newUser);
-    DatabaseAdapter.persistUsers(users);
+    await DatabaseAdapter.persistUsers(users, newUser);
 
     currentSession = { isGuest: false, user: newUser };
     return newUser;
@@ -280,8 +280,8 @@ const AuthAndAnnualService = (() => {
     const users = getUsers();
     const idx = users.findIndex(u => u.id === currentSession.user.id);
     if (idx !== -1) {
+      // Guardar perfil SIN el RUT
       users[idx].perfil = {
-        rut: funcionarioData.rut,
         estamento: funcionarioData.estamento,
         grado: funcionarioData.grado,
         unidad: funcionarioData.unidad,
@@ -289,7 +289,7 @@ const AuthAndAnnualService = (() => {
       };
       users[idx].nombre = funcionarioData.nombre || users[idx].nombre;
       currentSession.user = users[idx];
-      DatabaseAdapter.persistUsers(users);
+      DatabaseAdapter.persistUsers(users, users[idx]);
     }
 
     const recordKey = `${currentSession.user.id}_${year}_${monthIndex}`;

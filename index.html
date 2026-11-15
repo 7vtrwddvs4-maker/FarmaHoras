@@ -9,15 +9,12 @@
   <!-- Íconos de Google (Material Icons Round) -->
   <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
 
-  <!-- Conexión directa a style.css en la raíz del proyecto -->
+  <!-- Estilos del proyecto -->
   <link rel="stylesheet" href="style.css">
-  <!-- Icono estándar para pestañas del navegador -->
+
+  <!-- Icono para pestañas y dispositivos Apple -->
   <link rel="icon" type="image/png" href="icono.png">
-
-  <!-- Icono de alta resolución para dispositivos Apple (añadir a pantalla de inicio) -->
   <link rel="apple-touch-icon" href="icono.png">
-
-  <!-- Configuración Web App nativa -->
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -27,12 +24,12 @@
 <body>
 
   <!-- ================================================================= -->
-  <!-- 1. PANTALLA DE BIENVENIDA Y LOGIN (ESTILO FARMAPERFIL 3 PANELES)  -->
+  <!-- 1. PANTALLA DE BIENVENIDA Y LOGIN (3 PANELES)                     -->
   <!-- ================================================================= -->
   <div id="authModal" class="login-overlay no-print">
     <div class="login-three-panels">
 
-      <!-- PANEL IZQUIERDO: REGLAS DE NEGOCIO Y MOTOR DE CÁLCULO -->
+      <!-- PANEL IZQUIERDO: REGLAS DE NEGOCIO -->
       <div class="glass-panel panel-lateral-login">
         <h3 class="panel-lateral-title title-blue">
           <span class="material-icons-round icon-box-blue">schedule</span>
@@ -48,8 +45,8 @@
             <div class="rule-desc">Lunes a Viernes de <b>21:00 a 07:00 hrs</b>. Sábados, Domingos y Feriados legales son <b>24 horas rojas</b>.</div>
           </div>
           <div class="info-rule-card rule-green">
-            <div class="rule-title">CRUCE DE MEDIANOCHE AUTOMÁTICO</div>
-            <div class="rule-desc">Si un turno inicia a las <b>20:30</b> y termina a las <b>08:30</b>, el motor itera minuto a minuto clasificando el Día 1 y Día 2 sin dividir la fila.</div>
+            <div class="rule-title">PRIVACIDAD Y LEY DE DATOS</div>
+            <div class="rule-desc">Su <b>RUT</b> jamás se almacena en la nube. Solo se utiliza en pantalla para validar el Módulo 11 e imprimir su hoja física.</div>
           </div>
         </div>
       </div>
@@ -57,7 +54,6 @@
       <!-- CENTRO: TARJETA DE ACCESO Y REGISTRO CON PIN DE 4 DÍGITOS -->
       <div class="login-card" id="loginCardBody">
 
-        <!-- Alertas de error en login/registro -->
         <div id="authAlert" class="login-error d-none"></div>
 
         <!-- PASO 1: INICIAR SESIÓN -->
@@ -67,7 +63,6 @@
           <p>Seleccione su cuenta e ingrese su PIN de 4 dígitos</p>
 
           <select id="loginUserSelect" class="login-input" style="cursor: pointer; text-align-last: center;">
-            <!-- Se llena dinámicamente -->
           </select>
 
           <input type="password" id="loginPin" class="login-input pin-mask" maxlength="4" inputmode="numeric"
@@ -88,7 +83,7 @@
           </div>
         </form>
 
-        <!-- PASO 2: CREAR CUENTA CON DOBLE VALIDACIÓN DE PIN -->
+        <!-- PASO 2: CREAR CUENTA -->
         <form id="registerForm" class="d-none" onsubmit="return false;">
           <span class="material-icons-round" style="font-size: 60px; color: var(--accent-green);">person_add</span>
           <h2>NUEVA CUENTA</h2>
@@ -116,23 +111,23 @@
 
       </div>
 
-      <!-- PANEL DERECHO: FERIADOS CHILE Y NAVEGACIÓN -->
+      <!-- PANEL DERECHO: ATAJOS E INFORMACIÓN -->
       <div class="glass-panel panel-lateral-login">
         <h3 class="panel-lateral-title title-green">
           <span class="material-icons-round icon-box-green">event_available</span>
-          FERIADOS OFICIALES CHILE
+          FERIADOS Y ATAJOS
         </h3>
-        <div class="panel-lateral-body" id="loginHolidayPreview">
+        <div class="panel-lateral-body">
           <div class="info-rule-card">
-            <div class="rule-title" style="color: var(--accent-green);">DETECCIÓN AUTOMÁTICA</div>
-            <div class="rule-desc">La planilla marca en rojo todos los fines de semana e identifica cada feriado por su motivo oficial (ej: <b>Día de Todos los Santos</b>, <b>Inmaculada Concepción</b>, <b>Navidad</b>).</div>
+            <div class="rule-title" style="color: var(--accent-green);">DETECCIÓN DE FERIADOS CHILE</div>
+            <div class="rule-desc">La planilla marca en rojo todos los fines de semana e identifica cada feriado por su motivo oficial (ej: <b>Día de Todos los Santos</b>).</div>
           </div>
           <div class="info-rule-card">
-            <div class="rule-title" style="color: var(--accent-blue);"> ATAJOS DE TECLADO</div>
+            <div class="rule-title" style="color: var(--accent-blue);">DIGITACIÓN RÁPIDA DE HORAS</div>
             <div class="rule-desc">
-              • Presione <b>ENTER</b> para saltar rápidamente entre campos y horas.<br>
-              • Escriba <b>2030</b> y se formateará solo a <b>20:30</b>.<br>
-              • Clic en el N° de día para activar un feriado local.
+              • Escriba <b>9:30</b> o <b>930</b> y se completará automáticamente como <b>09:30</b>.<br>
+              • Presione <b>ENTER</b> para avanzar entre casillas.<br>
+              • Use la <b>Calculadora Flotante</b> para simular pagos o turnos.
             </div>
           </div>
         </div>
@@ -142,24 +137,24 @@
   </div>
 
   <!-- ================================================================= -->
-  <!-- 2. PANEL PRINCIPAL: PLANILLA Y DASHBOARD ANUAL                    -->
+  <!-- 2. CONTENEDOR PRINCIPAL FIJO (SCROLL INTERNO EN TABLA)            -->
   <!-- ================================================================= -->
   <main class="main-content glass-panel">
     <!-- Flecha guía para perforadora en impresión -->
     <div class="guia-perforacion">◀</div>
 
-    <!-- CABECERA SUPERIOR ESTILO FARMAPERFIL v4.0 -->
+    <!-- CABECERA SUPERIOR -->
     <div class="header-grid">
       <div class="header-cell hospital-logo">
         <img src="https://hospitalelpino.gob.cl/wphep/wp-content/uploads/2026/04/Logo-Redondo_2026.png"
-          alt="Logo HEP" style="height: 60px; width: auto; object-fit: contain;">
-        <div style="line-height: 1.15; color: var(--text-main); font-size: 14px;">Hospital<br>El Pino</div>
+          alt="Logo HEP" style="height: 54px; width: auto; object-fit: contain;">
+        <div class="logo-text-block">Hospital<br>El Pino</div>
       </div>
 
       <div class="header-cell title-cell">
         <div>
-          HORAS EXTRAORDINARIAS
-          <div class="subtitle-print-only">SERVICIO DE FARMACIA HOSPITALARIA</div>
+          PLANILLA DE HORAS EXTRAORDINARIAS
+          <div class="subtitle-institutional">SERVICIO DE FARMACIA HOSPITALARIA • REGISTRO MENSUAL</div>
         </div>
 
         <div class="user-info-header no-print">
@@ -179,8 +174,8 @@
         </button>
       </div>
 
-      <!-- Celda Derecha: Resumen Anual Acumulado -->
-      <div class="header-cell annual-summary-cell">
+      <!-- Celda Derecha: Resumen Anual Acumulado (ESTRICTAMENTE .no-print) -->
+      <div class="header-cell annual-summary-cell no-print">
         <div class="annual-mini-grid">
           <div class="annual-mini-box">
             <span class="mini-lbl">AZULES <span class="lblAnioActual">2026</span></span>
@@ -205,32 +200,32 @@
     <div class="annual-months-strip no-print">
       <div class="strip-label">
         <span class="material-icons-round" style="font-size: 16px; color: var(--accent-green);">calendar_month</span>
-        <span>HISTORIAL ANUAL (<span class="lblAnioActual">2026</span>):</span>
+        <span>MI HISTORIAL ANUAL (<span class="lblAnioActual">2026</span>):</span>
       </div>
-      <div id="annualMonthsBar" class="months-pills-container">
-        <!-- Botones Ene..Dic generados por JS -->
-      </div>
+      <div id="annualMonthsBar" class="months-pills-container"></div>
       <div class="strip-actions">
-        <button type="button" id="btnClearMonth" class="btn-strip-action btn-strip-danger" title="Limpiar horas del mes actual">
+        <button type="button" id="btnClearMonth" class="btn-strip-action" title="Limpiar horas del mes actual">
           <span class="material-icons-round" style="font-size: 15px;">delete_sweep</span> Limpiar Mes
         </button>
       </div>
     </div>
 
-    <!-- GRILLA DE DATOS DEL FUNCIONARIO (DISEÑO UNIFICADO ESTILO PROA 4.0) -->
-    <form id="employeeForm" onsubmit="return false;">
+    <!-- GRILLA DE DATOS DEL FUNCIONARIO (ESTILO PROA 4.0) -->
+    <form id="employeeForm" onsubmit="return false;" class="employee-form-fixed">
       <div class="patient-grid">
         <div class="patient-cell span-2">
           <div class="cell-label"><span class="material-icons-round">person</span> Nombre Funcionario</div>
-          <input type="text" id="empNombre" class="header-input" placeholder="Ej: Francisco Barra Molina" autocomplete="off">
+          <input type="text" id="empNombre" class="header-input print-blank-clear" placeholder="Nombre Completo" autocomplete="off">
         </div>
         <div class="patient-cell">
-          <div class="cell-label"><span class="material-icons-round">badge</span> RUT (Módulo 11)</div>
-          <input type="text" id="empRut" class="header-input" placeholder="12.345.678-9" maxlength="12" autocomplete="off">
+          <div class="cell-label" title="Por Ley de Protección de Datos, el RUT jamás se sube a la nube">
+            <span class="material-icons-round">badge</span> RUT <small class="no-print" style="font-size: 8.5px; color: var(--accent-green);">(Solo Impresión)</small>
+          </div>
+          <input type="text" id="empRut" class="header-input print-blank-clear" placeholder="12.345.678-9" maxlength="12" autocomplete="off">
         </div>
         <div class="patient-cell">
           <div class="cell-label"><span class="material-icons-round">work_outline</span> Estamento</div>
-          <select id="empEstamento" class="header-input">
+          <select id="empEstamento" class="header-input print-blank-clear">
             <option value="TÉCNICO">TÉCNICO</option>
             <option value="PROFESIONAL">PROFESIONAL</option>
             <option value="ADMINISTRATIVO">ADMINISTRATIVO</option>
@@ -240,7 +235,7 @@
 
         <div class="patient-cell">
           <div class="cell-label"><span class="material-icons-round">military_tech</span> Grado</div>
-          <input type="number" id="empGrado" class="header-input" min="1" max="30" value="15">
+          <input type="number" id="empGrado" class="header-input print-blank-clear" min="1" max="30" value="15">
         </div>
         <div class="patient-cell">
           <div class="cell-label"><span class="material-icons-round">local_hospital</span> Unidad</div>
@@ -248,7 +243,7 @@
         </div>
         <div class="patient-cell">
           <div class="cell-label"><span class="material-icons-round">medical_services</span> Cargo</div>
-          <select id="empCargo" class="header-input">
+          <select id="empCargo" class="header-input print-blank-clear">
             <option value="TENS DE FARMACIA">TENS DE FARMACIA</option>
             <option value="QUÍMICO FARMACÉUTICO">QUÍMICO FARMACÉUTICO</option>
             <option value="AUXILIAR DE FARMACIA">AUXILIAR DE FARMACIA</option>
@@ -279,40 +274,40 @@
       </div>
     </form>
 
-    <!-- TABLA MENSUAL DE HORAS EXTRAORDINARIAS (1 AL 31) -->
-    <div class="overtime-table-wrapper">
+    <!-- CONTENEDOR DE TABLA CON SCROLL INTERNO (ESTILO FARMAPERFIL) -->
+    <div id="contenedor-scroll-grilla" class="overtime-table-wrapper">
       <table class="med-grid overtime-grid" id="overtimeTable">
         <colgroup>
-          <col style="width: 52px;">
-          <col style="width: 240px;">
-          <col style="width: 105px;">
-          <col style="width: 105px;">
-          <col style="width: 110px;">
-          <col style="width: 110px;">
-          <col>
-          <col class="col-action-no-print" style="width: 60px;">
+          <col class="col-dia">
+          <col class="col-sem">
+          <col class="col-ini">
+          <col class="col-fin">
+          <col class="col-azu">
+          <col class="col-roj">
+          <col class="col-obs">
+          <col class="col-dob no-print">
         </colgroup>
         <thead>
           <tr>
             <th>DÍA</th>
-            <th style="text-align: left; padding-left: 12px;">DÍA SEMANA / FESTIVO</th>
+            <th style="text-align: left; padding-left: 10px;">DÍA SEMANA / FESTIVO</th>
             <th>HORA INICIO</th>
             <th>HORA TÉRMINO</th>
             <th class="th-blue">AZULES (125%)</th>
             <th class="th-red">ROJAS (150%)</th>
-            <th style="text-align: left; padding-left: 12px;">MOTIVO / OBSERVACIÓN DEL TURNO</th>
+            <th style="text-align: left; padding-left: 10px;">MOTIVO / OBSERVACIÓN DEL TURNO</th>
             <th class="no-print">DOBLETE</th>
           </tr>
         </thead>
         <tbody id="overtimeTbody">
-          <!-- Generado dinámicamente por js/app.js -->
+          <!-- Filas generadas dinámicamente por js/app.js -->
         </tbody>
         <tfoot>
           <tr class="tfoot-totals-row">
             <th colspan="4" style="text-align: right; padding-right: 15px;">TOTAL HORAS DEL MES (HH:MM)</th>
             <td id="totalBlueHHMM" class="calc-cell-blue total-cell">00:00</td>
             <td id="totalRedHHMM" class="calc-cell-red total-cell">00:00</td>
-            <td colspan="2" style="text-align: left; padding-left: 12px; font-weight: 800; color: var(--text-muted);">
+            <td colspan="2" class="tfoot-obs-cell">
               <span id="totalShiftsCount">0 turnos registrados en el mes</span>
             </td>
           </tr>
@@ -320,96 +315,190 @@
       </table>
     </div>
 
-    <!-- CALCULADORA MONETARIA DE USO INTERNO (.no-print) -->
-    <div class="monetary-card no-print">
-      <div class="monetary-title">
-        <span class="material-icons-round" style="color: var(--accent-green); font-size: 26px;">calculate</span>
-        <div>
-          <div style="font-weight: 900; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px;">Calculadora Monetaria Interna</div>
-          <div style="font-size: 11px; color: var(--text-muted);">Simulación en Pesos Chilenos (Se oculta automáticamente al imprimir)</div>
+    <!-- BARRA INFERIOR FIJA EN PANTALLA + FIRMAS EN IMPRESIÓN -->
+    <div class="bottom-bar-fixed">
+      <div class="signature-section">
+        <div class="sig-block">
+          <div class="signature-line">FIRMA FUNCIONARIO</div>
+          <div class="sig-sub" id="sigEmployeeSummary">FUNCIONARIO • RUT: —</div>
+        </div>
+        <div class="sig-block">
+          <div class="signature-line">V°B° JEFATURA UNIDAD DE FARMACIA</div>
+          <div class="sig-sub">Hospital El Pino • Timbre y Firma Autorizada</div>
         </div>
       </div>
 
-      <div class="monetary-inputs">
-        <div class="monetary-input-group">
-          <label for="valHoraAzul">VALOR HORA AZUL (125%) $</label>
-          <input type="number" id="valHoraAzul" min="0" step="100" value="6500">
-        </div>
-        <div class="monetary-input-group">
-          <label for="valHoraRoja" style="color: var(--accent-red);">VALOR HORA ROJA (150%) $</label>
-          <input type="number" id="valHoraRoja" min="0" step="100" value="7800">
-        </div>
+      <div class="btn-imprimir-container no-print">
+        <button type="button" id="btnPrintBlankBottom" class="btn-imprimir btn-imprimir-blank" title="Imprimir formato limpio sin horas ni datos de otro usuario">
+          <span class="material-icons-round">description</span> Imprimir Plantilla en Blanco
+        </button>
+        <button type="button" id="btnPrint" class="btn-imprimir">
+          <span class="material-icons-round">print</span> Imprimir Planilla Mensual
+        </button>
       </div>
-
-      <div class="monetary-results">
-        <div class="money-box">
-          <span class="money-lbl">SUBTOTAL 125% (<span id="decBlue">0.00</span> h)</span>
-          <span class="money-val" style="color: var(--accent-blue);" id="moneyBlue">$0</span>
-        </div>
-        <div class="money-box">
-          <span class="money-lbl">SUBTOTAL 150% (<span id="decRed">0.00</span> h)</span>
-          <span class="money-val" style="color: var(--accent-red);" id="moneyRed">$0</span>
-        </div>
-        <div class="money-box money-box-total">
-          <span class="money-lbl">LÍQUIDO ESTIMADO MES</span>
-          <span class="money-val" style="color: var(--accent-green); font-size: 18px;" id="moneyTotal">$0</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- SECCIÓN DE FIRMAS PARA IMPRESIÓN Y PANTALLA -->
-    <div class="signature-section">
-      <div class="sig-block">
-        <div class="signature-line">FIRMA FUNCIONARIO</div>
-        <div class="sig-sub" id="sigEmployeeSummary">FUNCIONARIO • RUT: —</div>
-      </div>
-      <div class="sig-block">
-        <div class="signature-line">V°B° JEFATURA UNIDAD DE FARMACIA</div>
-        <div class="sig-sub">Hospital El Pino • Timbre y Firma</div>
-      </div>
-    </div>
-
-    <!-- BOTONES INFERIORES DE IMPRESIÓN (.no-print) -->
-    <div class="btn-imprimir-container no-print" style="gap: 12px;">
-      <button type="button" id="btnPrintBlankBottom" class="btn-imprimir btn-imprimir-blank">
-        <span class="material-icons-round">description</span> Imprimir Plantilla en Blanco
-      </button>
-      <button type="button" id="btnPrint" class="btn-imprimir">
-        <span class="material-icons-round">print</span> Imprimir Planilla Mensual (1 Hoja Carta)
-      </button>
     </div>
 
   </main>
 
   <!-- ================================================================= -->
-  <!-- CONEXIÓN A FIREBASE FIRESTORE (SDK v10.5.0)                       -->
+  <!-- 3. BOTÓN Y MODAL DE CALCULADORA FLOTANTE (ESTILO FARMAPERFIL)     -->
   <!-- ================================================================= -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.5.0/firebase-app.js";
-    import {
-      getFirestore,
-      collection,
-      doc,
-      getDocs,
-      setDoc
-    } from "https://www.gstatic.com/firebasejs/10.5.0/firebase-firestore.js";
+  <button type="button" id="btnCalculadora" class="btn-floating-calc no-print" title="Abrir Calculadora de Horas Extras y Dinero">
+    <span class="material-icons-round">calculate</span> Calculadora
+  </button>
 
-    const firebaseConfig = {
-      apiKey: "AIzaSyAu-UgVo86pK2p7_gXm_sMpRMLHPu4Ffhg",
-      authDomain: "farmahoras-hep.firebaseapp.com",
-      projectId: "farmahoras-hep",
-      storageBucket: "farmahoras-hep.firebasestorage.app",
-      messagingSenderId: "744888631425",
-      appId: "1:744888631425:web:d27f832bfc3f709b870d80"
-    };
+  <div id="modalCalcOverlay" class="modal-overlay no-print">
+    <div class="modal-container calc-modal-container">
 
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
+      <div class="calc-modal-header">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <span class="material-icons-round" style="font-size: 36px; color: var(--accent-blue); background: rgba(64,196,255,0.12); padding: 10px; border-radius: 14px;">calculate</span>
+          <div>
+            <h3 style="margin: 0; font-size: 18px; font-weight: 900; color: var(--text-main);">CALCULADORA DE HORAS EXTRAS</h3>
+            <small style="color: var(--text-muted); font-size: 12px;">Herramienta de cálculo monetario y simulador de turnos para el funcionario</small>
+          </div>
+        </div>
+        <button type="button" id="btnCloseCalcModal" class="btn-close-circle">
+          <span class="material-icons-round">close</span>
+        </button>
+      </div>
 
-    // Exponemos el SDK al adaptador de base de datos y arrancamos la app
-    window.FirebaseSDK = { db, collection, doc, getDocs, setDoc };
-    window.dispatchEvent(new Event('firebase-ready'));
-  </script>
+      <!-- Pestañas de la Calculadora -->
+      <div class="calc-tabs">
+        <button type="button" class="calc-tab-btn active" id="tabCalcMoneyBtn">
+          <span class="material-icons-round" style="font-size: 18px;">paid</span> 1. Cálculo de Dinero ($ CLP)
+        </button>
+        <button type="button" class="calc-tab-btn" id="tabCalcSimBtn">
+          <span class="material-icons-round" style="font-size: 18px;">more_time</span> 2. Simulador de Turnos y Horas
+        </button>
+      </div>
+
+      <!-- PESTAÑA 1: CALCULADORA MONETARIA -->
+      <div id="calcTabMoney" class="calc-tab-body">
+
+        <!-- Asistente opcional desde Sueldo Base -->
+        <div class="calc-helper-box">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+            <div>
+              <div style="font-size: 11px; font-weight: 900; color: var(--accent-blue); text-transform: uppercase;">
+                ¿No conoces el valor exacto de tu hora extra?
+              </div>
+              <div style="font-size: 11.5px; color: var(--text-muted);">
+                Ingresa tu Sueldo Base aproximado (se divide por 190 hrs mensuales legales) o edita los valores directamente abajo:
+              </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <input type="number" id="calcSueldoBase" class="calc-input" placeholder="Sueldo Base $" style="width: 145px;">
+              <button type="button" id="btnCalcFromBase" class="btn-calc-small">Calcular Tarifa</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="calc-grid-2">
+          <div class="calc-field-card">
+            <label>VALOR HORA AZUL (DIURNA 125%) $</label>
+            <input type="number" id="valHoraAzul" class="calc-input" min="0" step="100" value="6500">
+          </div>
+          <div class="calc-field-card">
+            <label style="color: var(--accent-red);">VALOR HORA ROJA (NOCTURNA / FESTIVA 150%) $</label>
+            <input type="number" id="valHoraRoja" class="calc-input" min="0" step="100" value="7800">
+          </div>
+        </div>
+
+        <div class="calc-grid-2" style="margin-top: 10px;">
+          <div class="calc-field-card">
+            <label>HORAS AZULES A CALCULAR (HH:MM)</label>
+            <div style="display: flex; gap: 8px; align-items: center;">
+              <input type="text" id="calcCustomBlueHHMM" class="calc-input time-mask-calc" maxlength="6" placeholder="00:00">
+              <button type="button" id="btnSyncPlanillaHours" class="btn-calc-small" title="Traer las horas actuales de tu planilla">Usar Planilla</button>
+            </div>
+          </div>
+          <div class="calc-field-card">
+            <label style="color: var(--accent-red);">HORAS ROJAS A CALCULAR (HH:MM)</label>
+            <input type="text" id="calcCustomRedHHMM" class="calc-input time-mask-calc" maxlength="6" placeholder="00:00">
+          </div>
+        </div>
+
+        <div class="monetary-results" style="margin-top: 16px;">
+          <div class="money-box">
+            <span class="money-lbl">SUBTOTAL AZULES (<span id="decBlue">0.00</span> h)</span>
+            <span class="money-val" style="color: var(--accent-blue);" id="moneyBlue">$0</span>
+          </div>
+          <div class="money-box">
+            <span class="money-lbl">SUBTOTAL ROJAS (<span id="decRed">0.00</span> h)</span>
+            <span class="money-val" style="color: var(--accent-red);" id="moneyRed">$0</span>
+          </div>
+          <div class="money-box money-box-total">
+            <span class="money-lbl">TOTAL ESTIMADO A PAGO</span>
+            <span class="money-val" style="color: var(--accent-green); font-size: 20px;" id="moneyTotal">$0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- PESTAÑA 2: SIMULADOR RÁPIDO DE TURNOS Y SUMADORA -->
+      <div id="calcTabSim" class="calc-tab-body d-none">
+        <div class="calc-helper-box">
+          <div style="font-size: 11px; font-weight: 900; color: var(--accent-green); text-transform: uppercase; margin-bottom: 8px;">
+            Simulador de Turno Individual (Sin modificar la planilla)
+          </div>
+          <div class="sim-controls-grid">
+            <div>
+              <label class="sim-lbl">Tipo de Día Inicio</label>
+              <select id="simDayType" class="calc-input">
+                <option value="weekday">Lunes a Viernes (Hábil)</option>
+                <option value="friday">Viernes (Cruza a Sábado)</option>
+                <option value="weekend">Sábado / Domingo / Feriado</option>
+                <option value="sunday">Domingo / Feriado (Cruza a Hábil)</option>
+              </select>
+            </div>
+            <div>
+              <label class="sim-lbl">Hora Entrada</label>
+              <input type="text" id="simStart" class="calc-input sim-time-input" maxlength="5" placeholder="20:30" value="20:30">
+            </div>
+            <div>
+              <label class="sim-lbl">Hora Salida</label>
+              <input type="text" id="simEnd" class="calc-input sim-time-input" maxlength="5" placeholder="08:30" value="08:30">
+            </div>
+          </div>
+
+          <div class="monetary-results" style="margin-top: 12px;">
+            <div class="money-box">
+              <span class="money-lbl">AZULES DEL TURNO</span>
+              <span class="money-val" style="color: var(--accent-blue);" id="simResBlue">00:30</span>
+            </div>
+            <div class="money-box">
+              <span class="money-lbl">ROJAS DEL TURNO</span>
+              <span class="money-val" style="color: var(--accent-red);" id="simResRed">11:30</span>
+            </div>
+            <div class="money-box money-box-total">
+              <span class="money-lbl">VALOR DE ESTE TURNO</span>
+              <span class="money-val" style="color: var(--accent-green);" id="simResMoney">$0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sumadora rápida de bloques de horas -->
+        <div class="calc-helper-box" style="margin-top: 12px;">
+          <div style="font-size: 11px; font-weight: 900; color: var(--accent-blue); text-transform: uppercase; margin-bottom: 6px;">
+            Sumadora Rápida de Horas (HH:MM)
+          </div>
+          <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+            <input type="text" id="adderInputHHMM" class="calc-input sim-time-input" maxlength="5" placeholder="Ej: 04:30" style="width: 120px;">
+            <button type="button" id="btnAddHourBlock" class="btn-calc-small" style="background: var(--accent-green); color: #000;">+ Sumar</button>
+            <button type="button" id="btnResetAdder" class="btn-calc-small" style="background: rgba(255,82,82,0.18); color: var(--accent-red);">Reiniciar</button>
+            <div style="margin-left: auto; font-family: monospace; font-size: 16px; font-weight: 900;">
+              Total: <span id="adderTotalHHMM" style="color: var(--accent-green);">00:00</span>
+              <small style="font-size: 11px; color: var(--text-muted);">(<span id="adderTotalDec">0.00</span> hrs)</small>
+            </div>
+          </div>
+          <div id="adderHistoryChips" style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; font-size: 11px; color: var(--text-muted);">
+            Sin bloques sumados aún.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
 
   <!-- SCRIPTS MODULARES DEL PROYECTO -->
   <script src="js/firebase-config.js"></script>

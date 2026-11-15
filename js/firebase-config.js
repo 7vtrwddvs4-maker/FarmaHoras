@@ -1,6 +1,7 @@
 /**
  * ARCHIVO: js/firebase-config.js
- * Adaptador de Base de Datos conectado directamente a Firebase Firestore (SDK v10.5.0).
+ * Adaptador de Base de Datos conectado a Firebase Firestore (SDK v10.5.0).
+ * CUMPLIMIENTO LEY DE PROTECCIÓN DE DATOS: El RUT jamás se transmite ni almacena en Firestore.
  */
 
 const FIREBASE_CONFIG = {
@@ -23,6 +24,16 @@ const DatabaseAdapter = (() => {
   let initPromise = null;
   let syncTimers = {};
 
+  // Sanitizador estricto: elimina cualquier campo RUT antes de guardar
+  const stripRutFromUser = (userObj) => {
+    const copy = JSON.parse(JSON.stringify(userObj));
+    delete copy.rut;
+    if (copy.perfil) {
+      delete copy.perfil.rut;
+    }
+    return copy;
+  };
+
   const updateCloudBadge = (text, isOnline) => {
     const el = document.getElementById('sessionSaveInfo');
     if (el) {
@@ -31,7 +42,6 @@ const DatabaseAdapter = (() => {
     }
   };
 
-  // Inicializa el SDK v10.5.0 bajo demanda y garantiza que siempre esté listo antes de leer/escribir
   const ensureFirebaseReady = async () => {
     if (sdkInstance) return sdkInstance;
     if (initPromise) return initPromise;
@@ -49,7 +59,7 @@ const DatabaseAdapter = (() => {
         return sdkInstance;
       } catch (err) {
         console.error("Error cargando SDK de Firebase:", err);
-        updateCloudBadge("Error de red al cargar Firebase", false);
+        updateCloudBadge("Modo Local Activo", false);
         return null;
       }
     })();
@@ -57,7 +67,6 @@ const DatabaseAdapter = (() => {
     return initPromise;
   };
 
-  // 1. Descarga inicial desde Firestore hacia caché local
   const syncFromCloud = async () => {
     const sdk = await ensureFirebaseReady();
     if (!sdk) return false;
@@ -66,7 +75,7 @@ const DatabaseAdapter = (() => {
       const usersSnap = await sdk.getDocs(sdk.collection(sdk.db, FIRESTORE_USERS_COL));
       if (!usersSnap.empty) {
         const cloudUsers = [];
-        usersSnap.forEach(docSnap => cloudUsers.push(docSnap.data()));
+        usersSnap.forEach(docSnap => cloudUsers.push(stripRutFromUser(docSnap.data())));
         localStorage.setItem(USERS_COLLECTION_KEY, JSON.stringify(cloudUsers));
       }
 
@@ -74,7 +83,9 @@ const DatabaseAdapter = (() => {
       if (!recordsSnap.empty) {
         const cloudRecords = {};
         recordsSnap.forEach(docSnap => {
-          cloudRecords[docSnap.id] = docSnap.data();
+          const data = docSnap.data();
+          delete data.rut;
+          cloudRecords[docSnap.id] = data;
         });
         localStorage.setItem(RECORDS_COLLECTION_KEY, JSON.stringify(cloudRecords));
       }
@@ -82,13 +93,12 @@ const DatabaseAdapter = (() => {
       updateCloudBadge('Nube Firestore Conectada', true);
       return true;
     } catch (error) {
-      console.error('Error leyendo Firestore (revisa pestaña Reglas):', error);
-      updateCloudBadge('Bloqueado por Reglas Firestore', false);
+      console.warn('Usando respaldo local:', error);
+      updateCloudBadge('Respaldo Local Activo', false);
       return false;
     }
   };
 
-  // Obtener lista de funcionarios
   const fetchUsers = () => {
     try {
       return JSON.parse(localStorage.getItem(USERS_COLLECTION_KEY)) || [];
@@ -97,27 +107,25 @@ const DatabaseAdapter = (() => {
     }
   };
 
-  // Guardar funcionarios en LocalStorage y en Firestore
   const persistUsers = async (usersArray, targetUser = null) => {
-    localStorage.setItem(USERS_COLLECTION_KEY, JSON.stringify(usersArray));
+    const sanitizedArray = usersArray.map(stripRutFromUser);
+    localStorage.setItem(USERS_COLLECTION_KEY, JSON.stringify(sanitizedArray));
 
     const sdk = await ensureFirebaseReady();
     if (!sdk) return;
 
     try {
-      const listToSync = targetUser ? [targetUser] : usersArray;
+      const listToSync = targetUser ? [stripRutFromUser(targetUser)] : sanitizedArray;
       for (const u of listToSync) {
         await sdk.setDoc(sdk.doc(sdk.db, FIRESTORE_USERS_COL, u.id), u, { merge: true });
       }
-      updateCloudBadge('Cuenta Guardada en Firestore', true);
+      updateCloudBadge('Cuenta Sincronizada (Sin RUT)', true);
     } catch (error) {
       console.error('Error guardando usuario en Firestore:', error);
-      alert('Firebase rechazó el guardado. Verifica en Firebase Console -> Firestore -> Reglas que "allow read, write: if true;" esté publicado.');
-      updateCloudBadge('Error al sincronizar cuenta', false);
+      updateCloudBadge('Guardado en Memoria Local', false);
     }
   };
 
-  // Obtener todas las planillas mensuales
   const fetchAllMonthlyRecords = () => {
     try {
       return JSON.parse(localStorage.getItem(RECORDS_COLLECTION_KEY)) || {};
@@ -126,10 +134,12 @@ const DatabaseAdapter = (() => {
     }
   };
 
-  // Guardar planilla mensual en LocalStorage y en Firestore
   const persistMonthlyRecord = (recordKey, recordPayload) => {
+    const cleanPayload = { ...recordPayload };
+    delete cleanPayload.rut;
+
     const allRecords = fetchAllMonthlyRecords();
-    allRecords[recordKey] = recordPayload;
+    allRecords[recordKey] = cleanPayload;
     localStorage.setItem(RECORDS_COLLECTION_KEY, JSON.stringify(allRecords));
 
     updateCloudBadge('Sincronizando con nube...', true);
@@ -139,11 +149,11 @@ const DatabaseAdapter = (() => {
       const sdk = await ensureFirebaseReady();
       if (!sdk) return;
       try {
-        await sdk.setDoc(sdk.doc(sdk.db, FIRESTORE_RECORDS_COL, recordKey), recordPayload, { merge: true });
+        await sdk.setDoc(sdk.doc(sdk.db, FIRESTORE_RECORDS_COL, recordKey), cleanPayload, { merge: true });
         updateCloudBadge('Planilla Guardada en Firestore', true);
       } catch (error) {
         console.error('Error guardando planilla en Firestore:', error);
-        updateCloudBadge('Error al guardar en nube', false);
+        updateCloudBadge('Guardado en Memoria Local', false);
       }
     }, 600);
   };
