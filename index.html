@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>FarmaHoras v4.0 - Control de Horas Extraordinarias</title>
+
+  <!-- Íconos de Google (Material Icons Round) -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+
+  <!-- Conexión directa a style.css en la raíz del proyecto -->
+  <link rel="stylesheet" href="style.css">
+  <!-- Icono estándar para pestañas del navegador -->
+  <link rel="icon" type="image/png" href="icono.png">
+
+  <!-- Icono de alta resolución para dispositivos Apple (añadir a pantalla de inicio) -->
+  <link rel="apple-touch-icon" href="icono.png">
+
+  <!-- Configuración Web App nativa -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="FarmaHoras v4">
+</head>
+
+<body>
+
+  <!-- ================================================================= -->
+  <!-- 1. PANTALLA DE BIENVENIDA Y LOGIN (ESTILO FARMAPERFIL 3 PANELES)  -->
+  <!-- ================================================================= -->
+  <div id="authModal" class="login-overlay no-print">
+    <div class="login-three-panels">
+
+      <!-- PANEL IZQUIERDO: REGLAS DE NEGOCIO Y MOTOR DE CÁLCULO -->
+      <div class="glass-panel panel-lateral-login">
+        <h3 class="panel-lateral-title title-blue">
+          <span class="material-icons-round icon-box-blue">schedule</span>
+          MOTOR DE CÁLCULO
+        </h3>
+        <div class="panel-lateral-body">
+          <div class="info-rule-card rule-blue">
+            <div class="rule-title">HORAS AZULES (DIURNAS 125%)</div>
+            <div class="rule-desc">Lunes a Viernes en días hábiles, exclusivamente en la franja de <b>07:00 a 21:00 hrs</b>.</div>
+          </div>
+          <div class="info-rule-card rule-red">
+            <div class="rule-title">HORAS ROJAS (NOCTURNAS / FESTIVAS 150%)</div>
+            <div class="rule-desc">Lunes a Viernes de <b>21:00 a 07:00 hrs</b>. Sábados, Domingos y Feriados legales son <b>24 horas rojas</b>.</div>
+          </div>
+          <div class="info-rule-card rule-green">
+            <div class="rule-title">CRUCE DE MEDIANOCHE AUTOMÁTICO</div>
+            <div class="rule-desc">Si un turno inicia a las <b>20:30</b> y termina a las <b>08:30</b>, el motor itera minuto a minuto clasificando el Día 1 y Día 2 sin dividir la fila.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CENTRO: TARJETA DE ACCESO Y REGISTRO CON PIN DE 4 DÍGITOS -->
+      <div class="login-card" id="loginCardBody">
+
+        <!-- Alertas de error en login/registro -->
+        <div id="authAlert" class="login-error d-none"></div>
+
+        <!-- PASO 1: INICIAR SESIÓN -->
+        <form id="loginForm" onsubmit="return false;">
+          <span class="material-icons-round" style="font-size: 60px; color: var(--accent-blue);">shield_person</span>
+          <h2>ACCESO FUNCIONARIO</h2>
+          <p>Seleccione su cuenta e ingrese su PIN de 4 dígitos</p>
+
+          <select id="loginUserSelect" class="login-input" style="cursor: pointer; text-align-last: center;">
+            <!-- Se llena dinámicamente -->
+          </select>
+
+          <input type="password" id="loginPin" class="login-input pin-mask" maxlength="4" inputmode="numeric"
+            placeholder="PIN (4 números)" autocomplete="off">
+
+          <button type="submit" id="btnSubmitLogin" class="btn-login">INGRESAR A MI CUENTA</button>
+
+          <div class="login-links-row">
+            <a href="#" id="tabRegisterBtn" class="link-accent-blue">Crear cuenta nueva</a>
+            <a href="#" id="btnGuestMode" class="link-accent-green">Entrar como Invitado →</a>
+          </div>
+
+          <div class="login-divider-box">
+            <button type="button" id="btnPrintBlankLogin" class="btn-outline-dashed">
+              <span class="material-icons-round" style="font-size: 18px;">print</span>
+              IMPRIMIR PLANTILLA EN BLANCO
+            </button>
+          </div>
+        </form>
+
+        <!-- PASO 2: CREAR CUENTA CON DOBLE VALIDACIÓN DE PIN -->
+        <form id="registerForm" class="d-none" onsubmit="return false;">
+          <span class="material-icons-round" style="font-size: 60px; color: var(--accent-green);">person_add</span>
+          <h2>NUEVA CUENTA</h2>
+          <p>Registre su nombre y confirme su PIN de 4 números</p>
+
+          <input type="text" id="regName" class="login-input" placeholder="Nombre y Apellido" autocomplete="off">
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <input type="password" id="regPin1" class="login-input pin-mask" maxlength="4" inputmode="numeric"
+              placeholder="PIN (4 núm)" autocomplete="off" style="margin-bottom: 8px;">
+            <input type="password" id="regPin2" class="login-input pin-mask" maxlength="4" inputmode="numeric"
+              placeholder="Confirmar" autocomplete="off" style="margin-bottom: 8px;">
+          </div>
+
+          <div id="pinMatchFeedback" class="pin-feedback-text">
+            Ingrese un PIN de 4 números en ambos campos.
+          </div>
+
+          <button type="submit" id="btnSubmitRegister" class="btn-login btn-login-green">CREAR CUENTA E INGRESAR</button>
+
+          <div style="margin-top: 18px; font-size: 12px; font-weight: bold;">
+            <a href="#" id="tabLoginBtn" class="link-muted">← Volver al Inicio de Sesión</a>
+          </div>
+        </form>
+
+      </div>
+
+      <!-- PANEL DERECHO: FERIADOS CHILE Y NAVEGACIÓN -->
+      <div class="glass-panel panel-lateral-login">
+        <h3 class="panel-lateral-title title-green">
+          <span class="material-icons-round icon-box-green">event_available</span>
+          FERIADOS OFICIALES CHILE
+        </h3>
+        <div class="panel-lateral-body" id="loginHolidayPreview">
+          <div class="info-rule-card">
+            <div class="rule-title" style="color: var(--accent-green);">DETECCIÓN AUTOMÁTICA</div>
+            <div class="rule-desc">La planilla marca en rojo todos los fines de semana e identifica cada feriado por su motivo oficial (ej: <b>Día de Todos los Santos</b>, <b>Inmaculada Concepción</b>, <b>Navidad</b>).</div>
+          </div>
+          <div class="info-rule-card">
+            <div class="rule-title" style="color: var(--accent-blue);"> ATAJOS DE TECLADO</div>
+            <div class="rule-desc">
+              • Presione <b>ENTER</b> para saltar rápidamente entre campos y horas.<br>
+              • Escriba <b>2030</b> y se formateará solo a <b>20:30</b>.<br>
+              • Clic en el N° de día para activar un feriado local.
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================================================================= -->
+  <!-- 2. PANEL PRINCIPAL: PLANILLA Y DASHBOARD ANUAL                    -->
+  <!-- ================================================================= -->
+  <main class="main-content glass-panel">
+    <!-- Flecha guía para perforadora en impresión -->
+    <div class="guia-perforacion">◀</div>
+
+    <!-- CABECERA SUPERIOR ESTILO FARMAPERFIL v4.0 -->
+    <div class="header-grid">
+      <div class="header-cell hospital-logo">
+        <img src="https://hospitalelpino.gob.cl/wphep/wp-content/uploads/2026/04/Logo-Redondo_2026.png"
+          alt="Logo HEP" style="height: 60px; width: auto; object-fit: contain;">
+        <div style="line-height: 1.15; color: var(--text-main); font-size: 14px;">Hospital<br>El Pino</div>
+      </div>
+
+      <div class="header-cell title-cell">
+        <div>
+          HORAS EXTRAORDINARIAS
+          <div class="subtitle-print-only">SERVICIO DE FARMACIA HOSPITALARIA</div>
+        </div>
+
+        <div class="user-info-header no-print">
+          <div id="sessionBadge" class="user-name">
+            <span id="sessionUserName">Modo Invitado</span>
+          </div>
+          <div id="sessionSaveInfo" class="user-role">Sesión Activa</div>
+          <button type="button" id="btnSwitchAccount" class="btn-logout">Cambiar Cuenta / Salir</button>
+        </div>
+
+        <button type="button" class="theme-toggle-btn no-print" style="right: 60px;" id="btnPrintTop" title="Imprimir Planilla (1 Hoja Carta)">
+          <span class="material-icons-round" style="color: var(--accent-blue);">print</span>
+        </button>
+
+        <button type="button" class="theme-toggle-btn no-print" style="right: 15px;" id="btnThemeToggle" title="Cambiar Tema Oscuro / Claro">
+          <span class="material-icons-round" id="theme-icon">light_mode</span>
+        </button>
+      </div>
+
+      <!-- Celda Derecha: Resumen Anual Acumulado -->
+      <div class="header-cell annual-summary-cell">
+        <div class="annual-mini-grid">
+          <div class="annual-mini-box">
+            <span class="mini-lbl">AZULES <span class="lblAnioActual">2026</span></span>
+            <span class="mini-val val-blue" id="annualBlueHHMM">00:00</span>
+            <span class="mini-sub"><span id="annualBlueDec">0.0</span> h</span>
+          </div>
+          <div class="annual-mini-box">
+            <span class="mini-lbl">ROJAS <span class="lblAnioActual">2026</span></span>
+            <span class="mini-val val-red" id="annualRedHHMM">00:00</span>
+            <span class="mini-sub"><span id="annualRedDec">0.0</span> h</span>
+          </div>
+          <div class="annual-mini-box box-total">
+            <span class="mini-lbl">TOTAL AÑO</span>
+            <span class="mini-val val-green" id="annualTotalHHMM">00:00</span>
+            <span class="mini-sub" id="annualTotalShifts">0 turnos</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BARRA ANUAL INTERACTIVA DE 12 MESES (.no-print) -->
+    <div class="annual-months-strip no-print">
+      <div class="strip-label">
+        <span class="material-icons-round" style="font-size: 16px; color: var(--accent-green);">calendar_month</span>
+        <span>HISTORIAL ANUAL (<span class="lblAnioActual">2026</span>):</span>
+      </div>
+      <div id="annualMonthsBar" class="months-pills-container">
+        <!-- Botones Ene..Dic generados por JS -->
+      </div>
+      <div class="strip-actions">
+        <button type="button" id="btnClearMonth" class="btn-strip-action btn-strip-danger" title="Limpiar horas del mes actual">
+          <span class="material-icons-round" style="font-size: 15px;">delete_sweep</span> Limpiar Mes
+        </button>
+      </div>
+    </div>
+
+    <!-- GRILLA DE DATOS DEL FUNCIONARIO (DISEÑO UNIFICADO ESTILO PROA 4.0) -->
+    <form id="employeeForm" onsubmit="return false;">
+      <div class="patient-grid">
+        <div class="patient-cell span-2">
+          <div class="cell-label"><span class="material-icons-round">person</span> Nombre Funcionario</div>
+          <input type="text" id="empNombre" class="header-input" placeholder="Ej: Francisco Barra Molina" autocomplete="off">
+        </div>
+        <div class="patient-cell">
+          <div class="cell-label"><span class="material-icons-round">badge</span> RUT (Módulo 11)</div>
+          <input type="text" id="empRut" class="header-input" placeholder="12.345.678-9" maxlength="12" autocomplete="off">
+        </div>
+        <div class="patient-cell">
+          <div class="cell-label"><span class="material-icons-round">work_outline</span> Estamento</div>
+          <select id="empEstamento" class="header-input">
+            <option value="TÉCNICO">TÉCNICO</option>
+            <option value="PROFESIONAL">PROFESIONAL</option>
+            <option value="ADMINISTRATIVO">ADMINISTRATIVO</option>
+            <option value="AUXILIAR">AUXILIAR</option>
+          </select>
+        </div>
+
+        <div class="patient-cell">
+          <div class="cell-label"><span class="material-icons-round">military_tech</span> Grado</div>
+          <input type="number" id="empGrado" class="header-input" min="1" max="30" value="15">
+        </div>
+        <div class="patient-cell">
+          <div class="cell-label"><span class="material-icons-round">local_hospital</span> Unidad</div>
+          <input type="text" id="empUnidad" class="header-input" value="FARMACIA">
+        </div>
+        <div class="patient-cell">
+          <div class="cell-label"><span class="material-icons-round">medical_services</span> Cargo</div>
+          <select id="empCargo" class="header-input">
+            <option value="TENS DE FARMACIA">TENS DE FARMACIA</option>
+            <option value="QUÍMICO FARMACÉUTICO">QUÍMICO FARMACÉUTICO</option>
+            <option value="AUXILIAR DE FARMACIA">AUXILIAR DE FARMACIA</option>
+            <option value="ADMINISTRATIVO DE FARMACIA">ADMINISTRATIVO DE FARMACIA</option>
+            <option value="JEFATURA DE FARMACIA">JEFATURA DE FARMACIA</option>
+          </select>
+        </div>
+        <div class="patient-cell">
+          <div class="cell-label"><span class="material-icons-round">event</span> Período (Mes / Año)</div>
+          <div class="period-inline-box">
+            <select id="empMes" class="header-input">
+              <option value="0">ENERO</option>
+              <option value="1">FEBRERO</option>
+              <option value="2">MARZO</option>
+              <option value="3">ABRIL</option>
+              <option value="4">MAYO</option>
+              <option value="5">JUNIO</option>
+              <option value="6">JULIO</option>
+              <option value="7">AGOSTO</option>
+              <option value="8">SEPTIEMBRE</option>
+              <option value="9">OCTUBRE</option>
+              <option value="10">NOVIEMBRE</option>
+              <option value="11">DICIEMBRE</option>
+            </select>
+            <input type="number" id="empAnio" class="header-input input-anio-short" min="2024" max="2035" value="2026">
+          </div>
+        </div>
+      </div>
+    </form>
+
+    <!-- TABLA MENSUAL DE HORAS EXTRAORDINARIAS (1 AL 31) -->
+    <div class="overtime-table-wrapper">
+      <table class="med-grid overtime-grid" id="overtimeTable">
+        <colgroup>
+          <col style="width: 52px;">
+          <col style="width: 240px;">
+          <col style="width: 105px;">
+          <col style="width: 105px;">
+          <col style="width: 110px;">
+          <col style="width: 110px;">
+          <col>
+          <col class="col-action-no-print" style="width: 60px;">
+        </colgroup>
+        <thead>
+          <tr>
+            <th>DÍA</th>
+            <th style="text-align: left; padding-left: 12px;">DÍA SEMANA / FESTIVO</th>
+            <th>HORA INICIO</th>
+            <th>HORA TÉRMINO</th>
+            <th class="th-blue">AZULES (125%)</th>
+            <th class="th-red">ROJAS (150%)</th>
+            <th style="text-align: left; padding-left: 12px;">MOTIVO / OBSERVACIÓN DEL TURNO</th>
+            <th class="no-print">DOBLETE</th>
+          </tr>
+        </thead>
+        <tbody id="overtimeTbody">
+          <!-- Generado dinámicamente por js/app.js -->
+        </tbody>
+        <tfoot>
+          <tr class="tfoot-totals-row">
+            <th colspan="4" style="text-align: right; padding-right: 15px;">TOTAL HORAS DEL MES (HH:MM)</th>
+            <td id="totalBlueHHMM" class="calc-cell-blue total-cell">00:00</td>
+            <td id="totalRedHHMM" class="calc-cell-red total-cell">00:00</td>
+            <td colspan="2" style="text-align: left; padding-left: 12px; font-weight: 800; color: var(--text-muted);">
+              <span id="totalShiftsCount">0 turnos registrados en el mes</span>
+            </td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <!-- CALCULADORA MONETARIA DE USO INTERNO (.no-print) -->
+    <div class="monetary-card no-print">
+      <div class="monetary-title">
+        <span class="material-icons-round" style="color: var(--accent-green); font-size: 26px;">calculate</span>
+        <div>
+          <div style="font-weight: 900; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px;">Calculadora Monetaria Interna</div>
+          <div style="font-size: 11px; color: var(--text-muted);">Simulación en Pesos Chilenos (Se oculta automáticamente al imprimir)</div>
+        </div>
+      </div>
+
+      <div class="monetary-inputs">
+        <div class="monetary-input-group">
+          <label for="valHoraAzul">VALOR HORA AZUL (125%) $</label>
+          <input type="number" id="valHoraAzul" min="0" step="100" value="6500">
+        </div>
+        <div class="monetary-input-group">
+          <label for="valHoraRoja" style="color: var(--accent-red);">VALOR HORA ROJA (150%) $</label>
+          <input type="number" id="valHoraRoja" min="0" step="100" value="7800">
+        </div>
+      </div>
+
+      <div class="monetary-results">
+        <div class="money-box">
+          <span class="money-lbl">SUBTOTAL 125% (<span id="decBlue">0.00</span> h)</span>
+          <span class="money-val" style="color: var(--accent-blue);" id="moneyBlue">$0</span>
+        </div>
+        <div class="money-box">
+          <span class="money-lbl">SUBTOTAL 150% (<span id="decRed">0.00</span> h)</span>
+          <span class="money-val" style="color: var(--accent-red);" id="moneyRed">$0</span>
+        </div>
+        <div class="money-box money-box-total">
+          <span class="money-lbl">LÍQUIDO ESTIMADO MES</span>
+          <span class="money-val" style="color: var(--accent-green); font-size: 18px;" id="moneyTotal">$0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECCIÓN DE FIRMAS PARA IMPRESIÓN Y PANTALLA -->
+    <div class="signature-section">
+      <div class="sig-block">
+        <div class="signature-line">FIRMA FUNCIONARIO</div>
+        <div class="sig-sub" id="sigEmployeeSummary">FUNCIONARIO • RUT: —</div>
+      </div>
+      <div class="sig-block">
+        <div class="signature-line">V°B° JEFATURA UNIDAD DE FARMACIA</div>
+        <div class="sig-sub">Hospital El Pino • Timbre y Firma</div>
+      </div>
+    </div>
+
+    <!-- BOTONES INFERIORES DE IMPRESIÓN (.no-print) -->
+    <div class="btn-imprimir-container no-print" style="gap: 12px;">
+      <button type="button" id="btnPrintBlankBottom" class="btn-imprimir btn-imprimir-blank">
+        <span class="material-icons-round">description</span> Imprimir Plantilla en Blanco
+      </button>
+      <button type="button" id="btnPrint" class="btn-imprimir">
+        <span class="material-icons-round">print</span> Imprimir Planilla Mensual (1 Hoja Carta)
+      </button>
+    </div>
+
+  </main>
+
+  <!-- ================================================================= -->
+  <!-- CONEXIÓN A FIREBASE FIRESTORE (SDK v10.5.0)                       -->
+  <!-- ================================================================= -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.5.0/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      getDocs,
+      setDoc
+    } from "https://www.gstatic.com/firebasejs/10.5.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAu-UgVo86pK2p7_gXm_sMpRMLHPu4Ffhg",
+      authDomain: "farmahoras-hep.firebaseapp.com",
+      projectId: "farmahoras-hep",
+      storageBucket: "farmahoras-hep.firebasestorage.app",
+      messagingSenderId: "744888631425",
+      appId: "1:744888631425:web:d27f832bfc3f709b870d80"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    // Exponemos el SDK al adaptador de base de datos y arrancamos la app
+    window.FirebaseSDK = { db, collection, doc, getDocs, setDoc };
+    window.dispatchEvent(new Event('firebase-ready'));
+  </script>
+
+  <!-- SCRIPTS MODULARES DEL PROYECTO -->
+  <script src="js/firebase-config.js"></script>
+  <script src="js/services.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,1191 @@
+/* ==========================================================================
+   1. VARIABLES GLOBALES Y TEMAS (ESTILO FARMAPERFIL v4.0 / PROA 4.0)
+   ========================================================================== */
+:root {
+  --bg-gradient: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.15);
+  --cell-border: rgba(255, 255, 255, 0.09);
+  --panel-bg: rgba(15, 28, 36, 0.72);
+  --th-bg: #12222a;
+  --select-bg: #1a2b33;
+  --input-bg: rgba(15, 28, 36, 0.65);
+  --hover-bg: rgba(255, 255, 255, 0.04);
+  --input-hover: rgba(64, 196, 255, 0.12);
+  --placeholder: rgba(255, 255, 255, 0.35);
+
+  --text-main: #ffffff;
+  --text-muted: #94a3b8;
+  --accent-blue: #40c4ff;
+  --accent-green: #00e676;
+  --accent-red: #ff5252;
+
+  --row-danger-bg: rgba(255, 82, 82, 0.14);
+  --row-danger-hover: rgba(255, 82, 82, 0.22);
+  --calc-blue-bg: rgba(64, 196, 255, 0.12);
+  --calc-red-bg: rgba(255, 82, 82, 0.15);
+
+  --glass-blur: blur(15px);
+  --color-scheme: dark;
+}
+
+body.light-theme {
+  --bg-gradient: linear-gradient(135deg, #e0eafc, #cfdef3);
+  --glass-bg: rgba(255, 255, 255, 0.75);
+  --glass-border: #cbd5e1;
+  --cell-border: #dce4ec;
+  --panel-bg: #ffffff;
+  --th-bg: #dce8f3;
+  --select-bg: #ffffff;
+  --input-bg: #ffffff;
+  --hover-bg: rgba(2, 119, 189, 0.04);
+  --input-hover: rgba(2, 119, 189, 0.08);
+  --placeholder: #94a3b8;
+
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --accent-blue: #0277bd;
+  --accent-green: #15803d;
+  --accent-red: #c62828;
+
+  --row-danger-bg: #fee2e2;
+  --row-danger-hover: #fecaca;
+  --calc-blue-bg: #e0f2fe;
+  --calc-red-bg: #fee2e2;
+
+  --color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  margin: 0;
+  padding: 15px;
+  background: var(--bg-gradient);
+  color: var(--text-main);
+  min-height: 100vh;
+  color-scheme: var(--color-scheme);
+}
+
+.d-none {
+  display: none !important;
+}
+
+.glass-panel {
+  background: var(--panel-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.22);
+}
+
+.main-content {
+  position: relative;
+  max-width: 1240px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  padding: 18px 22px;
+}
+
+/* ==========================================================================
+   2. PORTADA DE LOGIN 3 PANELES (ESTILO FARMAPERFIL v4.0)
+   ========================================================================== */
+.login-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: var(--bg-gradient);
+  z-index: 999999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+}
+
+.login-three-panels {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+  justify-content: center;
+  width: 96%;
+  max-width: 1180px;
+}
+
+.panel-lateral-login {
+  flex: 1;
+  padding: 26px;
+  border-radius: 24px;
+  height: 510px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+}
+
+@media screen and (max-width: 1024px) {
+  .panel-lateral-login {
+    display: none !important;
+  }
+}
+
+.panel-lateral-title {
+  margin-top: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  border-bottom: 1px dashed var(--glass-border);
+  padding-bottom: 14px;
+  text-transform: uppercase;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.title-blue { color: var(--accent-blue); }
+.title-green { color: var(--accent-green); }
+
+.icon-box-blue {
+  background: rgba(64, 196, 255, 0.12);
+  padding: 8px;
+  border-radius: 10px;
+}
+
+.icon-box-green {
+  background: rgba(0, 230, 118, 0.12);
+  padding: 8px;
+  border-radius: 10px;
+}
+
+.panel-lateral-body {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.info-rule-card {
+  background: rgba(0, 0, 0, 0.22);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  padding: 13px 15px;
+}
+
+body.light-theme .info-rule-card {
+  background: #f8fafc;
+}
+
+.rule-blue { border-left: 4px solid var(--accent-blue); }
+.rule-red { border-left: 4px solid var(--accent-red); }
+.rule-green { border-left: 4px solid var(--accent-green); }
+
+.rule-title {
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  margin-bottom: 5px;
+  color: var(--text-main);
+}
+
+.rule-desc {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.login-card {
+  background: var(--panel-bg);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  padding: 38px 32px;
+  width: 375px;
+  flex-shrink: 0;
+  text-align: center;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+}
+
+.login-card h2 {
+  color: var(--text-main);
+  margin: 8px 0 5px 0;
+  font-weight: 900;
+  letter-spacing: 1px;
+  font-size: 22px;
+}
+
+.login-card p {
+  color: var(--text-muted);
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+.login-input {
+  width: 100%;
+  padding: 13px 14px;
+  margin-bottom: 13px;
+  border: 1.5px solid var(--glass-border);
+  border-radius: 10px;
+  background: var(--input-bg);
+  color: var(--text-main);
+  font-size: 14px;
+  outline: none;
+  text-align: center;
+  font-weight: 700;
+}
+
+.login-input:focus {
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 0 3px rgba(64, 196, 255, 0.22);
+}
+
+.pin-mask {
+  letter-spacing: 0.35em;
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.pin-feedback-text {
+  font-size: 11.5px;
+  font-weight: 700;
+  margin-bottom: 14px;
+  color: var(--text-muted);
+}
+
+.btn-login {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  background: var(--accent-blue);
+  color: #ffffff;
+  font-weight: 900;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.btn-login:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.btn-login-green {
+  background: var(--accent-green);
+  color: #000000;
+}
+
+.login-error {
+  background: rgba(255, 82, 82, 0.15);
+  border: 1px solid var(--accent-red);
+  color: var(--accent-red);
+  font-size: 12.5px;
+  font-weight: 800;
+  padding: 8px 12px;
+  border-radius: 8px;
+  margin-bottom: 14px;
+}
+
+.login-links-row {
+  margin-top: 18px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.link-accent-blue { color: var(--accent-blue); text-decoration: none; }
+.link-accent-green { color: var(--accent-green); text-decoration: none; }
+.link-muted { color: var(--text-muted); text-decoration: none; }
+
+.login-divider-box {
+  margin-top: 18px;
+  padding-top: 15px;
+  border-top: 1px dashed var(--glass-border);
+}
+
+.btn-outline-dashed {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1.5px dashed var(--accent-blue);
+  background: rgba(64, 196, 255, 0.08);
+  color: var(--accent-blue);
+  font-weight: 800;
+  font-size: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* ==========================================================================
+   3. CABECERA INSTITUCIONAL Y RESUMEN ANUAL (HEADER-GRID)
+   ========================================================================== */
+.header-grid {
+  display: grid;
+  grid-template-columns: 175px 1fr 340px;
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  background: var(--glass-bg);
+  margin-bottom: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.header-cell {
+  border-right: 1px solid var(--glass-border);
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+}
+
+.header-cell:last-child {
+  border-right: none;
+}
+
+.hospital-logo {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--accent-blue);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.title-cell {
+  position: relative;
+  font-size: 20px;
+  font-weight: 900;
+  justify-content: flex-start;
+  padding-left: 22px;
+  letter-spacing: 1.5px;
+  color: var(--accent-green);
+}
+
+.subtitle-print-only {
+  font-size: 10px;
+  color: var(--text-muted);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  margin-top: 2px;
+}
+
+.user-info-header {
+  position: absolute;
+  right: 110px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1.25;
+}
+
+.user-name { font-size: 13px; font-weight: 900; color: var(--text-main); }
+.user-role { font-size: 10px; color: var(--accent-blue); text-transform: uppercase; font-weight: 800; }
+
+.btn-logout {
+  background: transparent;
+  border: none;
+  color: var(--accent-red);
+  cursor: pointer;
+  font-size: 10.5px;
+  font-weight: 800;
+  margin-top: 2px;
+  padding: 0;
+}
+
+.btn-logout:hover { text-decoration: underline; }
+
+.theme-toggle-btn {
+  position: absolute;
+  background: var(--input-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--text-main);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.theme-toggle-btn:hover { transform: scale(1.08); }
+
+/* Mini Tarjetas de Resumen Anual en Esquina Superior Derecha */
+.annual-summary-cell {
+  padding: 8px 12px;
+}
+
+.annual-mini-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  width: 100%;
+}
+
+.annual-mini-box {
+  background: var(--input-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  padding: 6px 4px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+}
+
+.annual-mini-box.box-total {
+  border-color: var(--accent-green);
+}
+
+.mini-lbl {
+  font-size: 9px;
+  font-weight: 800;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.mini-val {
+  font-family: 'SFMono-Regular', Consolas, monospace;
+  font-size: 15px;
+  font-weight: 900;
+  margin: 1px 0;
+}
+
+.val-blue { color: var(--accent-blue); }
+.val-red { color: var(--accent-red); }
+.val-green { color: var(--accent-green); }
+
+.mini-sub {
+  font-size: 9.5px;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+/* Barra de 12 Meses */
+.annual-months-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  background: rgba(0, 0, 0, 0.22);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  padding: 8px 14px;
+  margin-bottom: 10px;
+}
+
+body.light-theme .annual-months-strip {
+  background: #f8fafc;
+}
+
+.strip-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 900;
+  color: var(--text-muted);
+}
+
+.months-pills-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.month-pill {
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 7px;
+  cursor: pointer;
+  border: 1px solid var(--glass-border);
+  background: var(--input-bg);
+  color: var(--text-muted);
+  font-weight: 800;
+  position: relative;
+}
+
+.month-pill:hover {
+  border-color: var(--accent-blue);
+  color: var(--text-main);
+}
+
+.month-pill.active {
+  background: var(--accent-blue);
+  color: #000000;
+  border-color: var(--accent-blue);
+}
+
+body.light-theme .month-pill.active {
+  color: #ffffff;
+}
+
+.month-pill.has-data::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-green);
+}
+
+.btn-strip-action {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  border: 1px solid rgba(255, 82, 82, 0.4);
+  background: rgba(255, 82, 82, 0.12);
+  color: var(--accent-red);
+}
+
+/* ==========================================================================
+   4. FICHA DEL FUNCIONARIO ESTILO PROA 4.0 (PATIENT-GRID)
+   ========================================================================== */
+.patient-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px 14px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  border: 1px solid var(--glass-border);
+  background: rgba(0, 0, 0, 0.22);
+  margin-bottom: 12px;
+}
+
+body.light-theme .patient-grid {
+  background: #f8fafc;
+}
+
+.patient-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.span-2 { grid-column: span 2; }
+
+.cell-label {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.cell-label span.material-icons-round {
+  font-size: 14px;
+  color: var(--accent-blue);
+}
+
+.patient-cell .header-input {
+  height: 36px;
+  width: 100%;
+  padding: 0 11px;
+  border-radius: 9px;
+  border: 1.5px solid var(--glass-border);
+  background-color: var(--input-bg);
+  color: var(--text-main);
+  font-size: 13.5px;
+  font-weight: 700;
+  outline: none;
+}
+
+.patient-cell .header-input:focus {
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 0 3px rgba(64, 196, 255, 0.2);
+}
+
+.header-input.is-invalid {
+  border-color: var(--accent-red) !important;
+  background-color: rgba(255, 82, 82, 0.12) !important;
+}
+
+.header-input.is-valid {
+  border-color: var(--accent-green) !important;
+}
+
+.period-inline-box {
+  display: flex;
+  gap: 6px;
+}
+
+.input-anio-short {
+  width: 82px !important;
+  text-align: center;
+}
+
+/* ==========================================================================
+   5. TABLA MENSUAL DE HORAS EXTRAORDINARIAS (MED-GRID)
+   ========================================================================== */
+.overtime-table-wrapper {
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+table.overtime-grid {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.overtime-grid th,
+.overtime-grid td {
+  border: 1px solid var(--cell-border);
+  padding: 0 6px;
+  height: 30px;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.overtime-grid thead th {
+  background-color: var(--th-bg);
+  font-size: 11px;
+  font-weight: 900;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+  height: 34px;
+}
+
+.th-blue { color: var(--accent-blue) !important; }
+.th-red { color: var(--accent-red) !important; }
+
+.overtime-grid tbody tr:hover {
+  background: var(--hover-bg);
+}
+
+/* Filas Rojas (Fines de Semana y Feriados Legales) */
+.overtime-grid tbody tr.table-danger {
+  background-color: var(--row-danger-bg);
+}
+
+.overtime-grid tbody tr.table-danger:hover {
+  background-color: var(--row-danger-hover);
+}
+
+.overtime-grid tbody tr.cloned-row {
+  border-left: 3px solid var(--accent-blue);
+}
+
+.day-badge {
+  cursor: pointer;
+  user-select: none;
+  font-weight: 900;
+  font-size: 13px;
+  display: inline-block;
+  width: 100%;
+}
+
+.day-cell-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 0 4px;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.holiday-tag {
+  font-size: 10px;
+  font-weight: 800;
+  color: #ffffff;
+  background: var(--accent-red);
+  padding: 2px 7px;
+  border-radius: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 155px;
+}
+
+.time-input,
+.obs-input {
+  width: 100%;
+  height: 26px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  outline: none;
+  background: transparent;
+  color: var(--text-main);
+  font-size: 13px;
+}
+
+.time-input {
+  text-align: center;
+  font-family: 'SFMono-Regular', Consolas, monospace;
+  font-weight: 800;
+}
+
+.obs-input {
+  text-align: left;
+  padding: 0 8px;
+}
+
+.time-input:focus,
+.obs-input:focus {
+  background: var(--input-hover);
+  border-color: var(--accent-blue);
+}
+
+.time-input.is-invalid {
+  border-color: var(--accent-red) !important;
+  color: var(--accent-red) !important;
+  background: rgba(255, 82, 82, 0.15) !important;
+}
+
+.calc-cell-blue {
+  font-family: 'SFMono-Regular', Consolas, monospace;
+  font-weight: 900;
+  font-size: 13px;
+  color: var(--accent-blue);
+  background: var(--calc-blue-bg);
+}
+
+.calc-cell-red {
+  font-family: 'SFMono-Regular', Consolas, monospace;
+  font-weight: 900;
+  font-size: 13px;
+  color: var(--accent-red);
+  background: var(--calc-red-bg);
+}
+
+.badge-cross-midnight {
+  font-size: 9.5px;
+  font-weight: 900;
+  background: var(--accent-blue);
+  color: #000000;
+  padding: 1px 5px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.btn-row-action {
+  width: 24px;
+  height: 22px;
+  border-radius: 6px;
+  border: 1px solid var(--glass-border);
+  background: var(--input-bg);
+  color: var(--accent-blue);
+  font-weight: 900;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.btn-row-action.btn-remove {
+  color: var(--accent-red);
+}
+
+.btn-row-action:hover {
+  transform: scale(1.1);
+}
+
+.tfoot-totals-row th,
+.tfoot-totals-row td {
+  background: var(--th-bg);
+  height: 36px;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.total-cell {
+  font-size: 15px !important;
+}
+
+/* ==========================================================================
+   6. CALCULADORA MONETARIA Y ZONA DE FIRMA
+   ========================================================================== */
+.monetary-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  padding: 14px 18px;
+  margin-bottom: 16px;
+}
+
+body.light-theme .monetary-card {
+  background: #f8fafc;
+}
+
+.monetary-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.monetary-inputs {
+  display: flex;
+  gap: 14px;
+}
+
+.monetary-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.monetary-input-group label {
+  font-size: 10px;
+  font-weight: 900;
+  color: var(--accent-blue);
+}
+
+.monetary-input-group input {
+  width: 135px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1.5px solid var(--glass-border);
+  background: var(--input-bg);
+  color: var(--text-main);
+  font-weight: 800;
+  font-size: 14px;
+  padding: 0 10px;
+  outline: none;
+}
+
+.monetary-results {
+  display: flex;
+  gap: 12px;
+}
+
+.money-box {
+  background: var(--input-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  padding: 8px 14px;
+  text-align: center;
+  min-width: 135px;
+  display: flex;
+  flex-direction: column;
+}
+
+.money-box-total {
+  border-color: var(--accent-green);
+}
+
+.money-lbl {
+  font-size: 9.5px;
+  font-weight: 800;
+  color: var(--text-muted);
+}
+
+.money-val {
+  font-size: 16px;
+  font-weight: 900;
+  margin-top: 2px;
+}
+
+/* Firmas */
+.signature-section {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 26px;
+  margin-bottom: 10px;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.sig-block {
+  text-align: center;
+  width: 280px;
+}
+
+.signature-line {
+  border-top: 2px solid var(--text-main);
+  padding-top: 6px;
+  font-weight: 900;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+}
+
+.sig-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+  font-weight: 700;
+}
+
+.btn-imprimir-container {
+  margin-top: 12px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.btn-imprimir {
+  background: #0277bd;
+  color: #ffffff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 9px;
+  font-weight: 800;
+  font-size: 13px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.btn-imprimir-blank {
+  background: rgba(64, 196, 255, 0.12);
+  color: var(--accent-blue);
+  border: 1.5px dashed var(--accent-blue);
+  box-shadow: none;
+}
+
+.guia-perforacion {
+  display: none;
+}
+
+/* ==========================================================================
+   7. MOTOR DE IMPRESIÓN ESTRICTO (1 SOLA HOJA CARTA - ESTILO FARMAPERFIL)
+   ========================================================================== */
+@media print {
+  @page {
+    size: letter portrait;
+    margin: 0.5cm 0.8cm;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    text-shadow: none !important;
+    box-shadow: none !important;
+  }
+
+  :root, body, html, body.light-theme {
+    background: #ffffff !important;
+    color: #000000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 8pt !important;
+  }
+
+  .no-print,
+  #authModal,
+  .col-action-no-print {
+    display: none !important;
+  }
+
+  .main-content {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 0 0 6mm !important;
+    border: none !important;
+    background: transparent !important;
+  }
+
+  .guia-perforacion {
+    position: absolute !important;
+    display: block !important;
+    left: 0mm !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    font-size: 16px !important;
+    font-weight: 900 !important;
+    color: #000000 !important;
+  }
+
+  /* Cabecera Compacta en Impresión */
+  .header-grid {
+    grid-template-columns: 65px 1fr 230px !important;
+    border: 1.5px solid #000000 !important;
+    border-radius: 0 !important;
+    margin-bottom: 0 !important;
+    background: #ffffff !important;
+  }
+
+  .header-cell {
+    padding: 4px 8px !important;
+    border-right: 1px solid #000000 !important;
+  }
+
+  .hospital-logo div { display: none !important; }
+  .hospital-logo img { height: 38px !important; }
+
+  .title-cell {
+    font-size: 13pt !important;
+    color: #000000 !important;
+    padding-left: 12px !important;
+  }
+
+  .annual-mini-box {
+    border: 1px solid #000000 !important;
+    border-radius: 2px !important;
+    padding: 2px !important;
+    background: #ffffff !important;
+  }
+
+  .mini-val { font-size: 8.5pt !important; color: #000000 !important; }
+  .mini-lbl, .mini-sub { font-size: 6pt !important; color: #333333 !important; }
+
+  /* Ficha del Funcionario Compacta */
+  .patient-grid {
+    grid-template-columns: repeat(4, 1fr) !important;
+    gap: 0 !important;
+    padding: 0 !important;
+    border: 1.5px solid #000000 !important;
+    border-top: none !important;
+    border-radius: 0 !important;
+    margin-bottom: 4px !important;
+    background: #ffffff !important;
+  }
+
+  .patient-cell {
+    border-right: 1px solid #000000 !important;
+    border-bottom: 1px solid #000000 !important;
+    padding: 2px 6px !important;
+    gap: 0 !important;
+  }
+
+  .cell-label {
+    font-size: 6pt !important;
+    color: #333333 !important;
+  }
+
+  .cell-label span.material-icons-round { display: none !important; }
+
+  .patient-cell .header-input {
+    height: 15px !important;
+    min-height: 15px !important;
+    border: none !important;
+    padding: 0 !important;
+    font-size: 8pt !important;
+    color: #000000 !important;
+    background: transparent !important;
+    appearance: none !important;
+    -webkit-appearance: none !important;
+  }
+
+  /* Tabla Mensual 31 Días en 1 Hoja Carta */
+  .overtime-table-wrapper {
+    border: 1.5px solid #000000 !important;
+    border-radius: 0 !important;
+    margin-bottom: 4px !important;
+  }
+
+  .overtime-grid thead th {
+    height: 16px !important;
+    font-size: 7pt !important;
+    background: #e2e8f0 !important;
+    color: #000000 !important;
+    border: 1px solid #000000 !important;
+    padding: 1px 4px !important;
+  }
+
+  .overtime-grid tbody tr {
+    height: 15px !important;
+    max-height: 15px !important;
+  }
+
+  .overtime-grid tbody td {
+    height: 15px !important;
+    font-size: 7.5pt !important;
+    padding: 0 4px !important;
+    border: 1px solid #000000 !important;
+    color: #000000 !important;
+  }
+
+  /* Conservar color rojo suave en fines de semana y festivos */
+  .overtime-grid tbody tr.table-danger,
+  .overtime-grid tbody tr.table-danger > td {
+    background-color: #f8d7da !important;
+  }
+
+  .holiday-tag {
+    background: transparent !important;
+    color: #842029 !important;
+    font-size: 6.5pt !important;
+    padding: 0 !important;
+  }
+
+  .time-input,
+  .obs-input {
+    height: 14px !important;
+    font-size: 7.5pt !important;
+    color: #000000 !important;
+    padding: 0 !important;
+  }
+
+  .time-input::placeholder,
+  .obs-input::placeholder {
+    color: transparent !important;
+  }
+
+  .calc-cell-blue {
+    background-color: #e8f4fd !important;
+    color: #000000 !important;
+  }
+
+  .calc-cell-red {
+    background-color: #fce8e6 !important;
+    color: #000000 !important;
+  }
+
+  .tfoot-totals-row th,
+  .tfoot-totals-row td {
+    height: 18px !important;
+    font-size: 8pt !important;
+    background: #e2e8f0 !important;
+    color: #000000 !important;
+    border: 1px solid #000000 !important;
+  }
+
+  /* Firma protegida contra cortes */
+  .signature-section {
+    margin-top: 0.75cm !important;
+    margin-bottom: 0 !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  .signature-line {
+    border-top: 1.5px solid #000000 !important;
+    color: #000000 !important;
+    font-size: 7.5pt !important;
+    padding-top: 2px !important;
+  }
+
+  .sig-sub {
+    color: #333333 !important;
+    font-size: 6.5pt !important;
+  }
+
+  /* Modo Impresión Plantilla en Blanco */
+  body.modo-plantilla-blanca .patient-grid input,
+  body.modo-plantilla-blanca .time-input,
+  body.modo-plantilla-blanca .obs-input,
+  body.modo-plantilla-blanca .calc-cell-blue,
+  body.modo-plantilla-blanca .calc-cell-red {
+    color: transparent !important;
+  }
+}
