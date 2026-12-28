@@ -925,14 +925,19 @@ body.light-theme .calc-field-card { background: #f8fafc; }
     font-size: 8.5pt !important;
   }
 
-  /* Ocultar elementos exclusivos de la app (incluyendo el Resumen Anual personal) */
+  /* Ocultar elementos exclusivos de la app (incluyendo Motivo/Observación y Resumen Anual) */
   .no-print,
   #authModal,
   .annual-summary-cell,
   .annual-months-strip,
   #btnCalculadora,
   #modalCalcOverlay,
-  .col-dob {
+  .col-dob,
+  .col-obs,
+  .tfoot-obs-cell,
+  .overtime-grid thead th:nth-child(7),
+  .overtime-grid tbody td:nth-child(7),
+  .overtime-grid tbody td:has(.obs-input) {
     display: none !important;
   }
 
@@ -1045,7 +1050,7 @@ body.light-theme .calc-field-card { background: #f8fafc; }
     -webkit-appearance: none !important;
   }
 
-  /* 3. Tabla Mensual Calibrada al 100% de Ancho (7 Columnas) */
+  /* 3. Tabla Mensual Calibrada al 100% de Ancho (6 Columnas, sin Motivo/Observación) */
   .overtime-table-wrapper {
     overflow: visible !important;
     border: 2px solid #000000 !important;
@@ -1053,13 +1058,14 @@ body.light-theme .calc-field-card { background: #f8fafc; }
     margin-bottom: 6px !important;
   }
 
-  .col-dia { width: 6% !important; }
-  .col-sem { width: 27% !important; }
-  .col-ini { width: 11% !important; }
-  .col-fin { width: 11% !important; }
-  .col-azu { width: 11% !important; }
-  .col-roj { width: 11% !important; }
-  .col-obs { width: 23% !important; }
+  .col-dia { width: 7% !important; }
+  .col-sem { width: 33% !important; }
+  .col-ini { width: 15% !important; }
+  .col-fin { width: 15% !important; }
+  .col-azu { width: 15% !important; }
+  .col-roj { width: 15% !important; }
+  .col-obs,
+  .col-dob { width: 0 !important; }
 
   .overtime-grid thead th {
     position: static !important;
